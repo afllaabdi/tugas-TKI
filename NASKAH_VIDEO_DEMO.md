@@ -1,117 +1,246 @@
-# Naskah Video Demo Tugas 3 — Modern Information Retrieval
+# NASKAH VIDEO DEMO TUGAS 3
+## Modern Information Retrieval
 
-**Target durasi:** 5–7 menit (estimasi naskah ini ±6 menit 30 detik)  
-**Format:** rekaman layar (screen recording) dengan narasi suara  
-**Persiapan sebelum merekam:**
-- Buka folder proyek di file explorer dan tampilkan struktur folder `data/`, `index/`, `src/`, `README.md`, serta `Tugas_3_Modern_IR.ipynb`.
-- Pastikan Jupyter Notebook dan Streamlit sudah berjalan atau siap dijalankan.
-- Gunakan ukuran font yang nyaman dibaca (minimal 14–16 pt untuk editor/notebook).
-- Rekam dalam resolusi 1080p; pastikan kursor dan menu yang ditunjuk terlihat jelas.
-- Tutup notifikasi dan aplikasi lain agar rekaman bersih.
+**Target durasi:** 5–7 menit  
+**Format:** Screen recording dengan narasi dua mahasiswa.
+
+### Pembagian peran
+
+- **Mahasiswa A:** Membuka proyek, menjelaskan dataset dan prapemrosesan, mendemonstrasikan TF-IDF dan BM25, serta mencoba pencarian leksikal pada Streamlit.
+- **Mahasiswa B:** Menjelaskan Semantic Search dan Hybrid RRF, memaparkan hasil evaluasi, mendemonstrasikan pencarian semantik dan hibrida, serta menutup presentasi.
 
 ---
 
 ## Segmen 1 — Pengenalan Proyek (0:00–0:35)
 
-**Tampilan layar:** Halaman depan folder proyek atau halaman judul laporan.
+**Pembicara:** Mahasiswa A  
+**Tampilan:** Halaman judul atau folder proyek.
 
-**Narasi:**
-"Selamat datang dalam demonstrasi Tugas 3 mata kuliah Temu Kembali Informasi. Proyek ini membandingkan empat pendekatan Modern Information Retrieval pada koleksi berita teknologi Indonesia: TF-IDF Cosine Similarity, BM25 Okapi, Semantic Search berbasis Sentence Transformers, dan Hybrid Search dengan Reciprocal Rank Fusion atau RRF. Tujuan demonstrasi ini adalah memperlihatkan dataset, keempat metode pencarian, hasil evaluasi kuantitatif, perbandingan hasilnya, serta prototipe antarmuka Streamlit yang telah dibangun."
+**Narasi Mahasiswa A:**
 
-**Poin yang ditunjukkan:** Struktur folder proyek: `src/`, `index/`, `data/`, notebook, dan laporan.
+"Halo semuanya. Pada video kali ini, kami akan mendemonstrasikan hasil pengerjaan Tugas 3 mata kuliah Temu Kembali Informasi.
 
----
+Saya [Nama A], bersama rekan saya [Nama B].
 
-## Segmen 2 — Penjelasan Dataset (0:35–1:15)
+Dalam proyek ini, kami mencoba membandingkan empat metode pencarian informasi atau Information Retrieval pada kumpulan berita teknologi Indonesia.
 
-**Tampilan layar:** Buka `Tugas_3_Modern_IR.ipynb`, tampilkan sel 2–4 (setup, load dataset) atau jalankan bagian inspeksi dataset.
+Metode yang kami gunakan adalah TF-IDF Cosine Similarity, BM25 Okapi, Semantic Search menggunakan Sentence Transformers, dan Hybrid Search dengan metode Reciprocal Rank Fusion atau RRF.
 
-**Narasi:**
-"Dataset yang digunakan adalah 118 artikel berita teknologi Indonesia dari inet.detik.com yang telah masuk tahap prapemrosesan. Setiap dokumen memiliki `doc_id`, judul, URL, konten, dan tanggal crawling. Pada tahap prapemrosesan, teks dibersihkan dari HTML, dinormalisasi, diubah ke huruf kecil, dihapus stopword bahasa Indonesia, lalu di-stemming dengan Sastrawi. Hasilnya adalah kolom `text_preprocessed` yang menjadi dasar indeks leksikal."
-"Tampilan notebook menunjukkan jumlah dokumen 118, jumlah kolom delapan, serta tidak ada nilai kosong pada `doc_id`, judul, konten, dan teks terpemrosesan. Dari indeks diperoleh 4.912 term unik, total 41.436 token, dan rata-rata panjang dokumen 351,15 token. Untuk Semantic Search, dibuat embedding 384 dimensi dengan model `paraphrase-multilingual-MiniLM-L12-v2`."
-
-**Jika tidak ingin menjalankan ulang:** tampilkan output sel yang sudah tersimpan, lalu tunjukkan file `data/dataset_preprocessed.csv` dan `index/semantic_meta.json` sekilas.
+Di video ini, kami akan menjelaskan dataset yang digunakan, cara kerja setiap metode, hasil evaluasinya, dan tentunya mencoba langsung dashboard pencarian yang sudah kami buat menggunakan Streamlit."
 
 ---
 
-## Segmen 3 — Demonstrasi Empat Metode Pencarian (1:15–2:45)
+## Segmen 2 — Dataset dan Prapemrosesan (0:35–1:20)
 
-### 3a. Semantic Search Top-5 (1:15–1:45)
+**Pembicara:** Mahasiswa A  
+**Tampilan:** Notebook `Tugas_3_Modern_IR.ipynb`.
 
-**Tampilan layar:** Sel 8 notebook (`search_semantic("data center", top_k=5)`) dan tabel hasilnya.
+**Narasi Mahasiswa A:**
 
-**Narasi:**
-"Pertama, kita lihat Semantic Search. Query 'data center' diubah menjadi embedding dengan model Sentence Transformers, lalu dibandingkan dengan embedding seluruh dokumen menggunakan cosine similarity. Tabel menampilkan lima dokumen teratas beserta skor kemiripan dan cuplikan artikel. Perhatikan bahwa pendekatan ini tidak bergantung pada kecocokan kata secara persis, melainkan pada kedekatan makna di ruang vektor."
+"Sebelum masuk ke metode pencarian, kita lihat dulu dataset yang digunakan.
 
-### 3b. Perbandingan Top-5: TF-IDF, BM25, Semantic, Hybrid RRF (1:45–2:45)
+Dataset kami terdiri dari 118 artikel berita teknologi Indonesia yang berasal dari situs inet.detik.com.
 
-**Tampilan layar:** Sel 11 dan 12 notebook (`collect_topk("kecerdasan buatan", k=5)` dan `collect_topk("smartphone", k=5)`).
+Setiap artikel memiliki beberapa informasi, seperti ID dokumen, judul, URL, isi berita, dan tanggal crawling.
 
-**Narasi:**
-"Bagian ini membandingkan hasil Top-5 keempat metode pada dua query contoh. Untuk query 'kecerdasan buatan', TF-IDF Cosine, BM25, Semantic Search, dan Hybrid RRF masing-masing menampilkan lima dokumen teratas. Terlihat bahwa hasil leksikal dan semantic dapat berbeda: TF-IDF menempatkan D79 di peringkat pertama, BM25 menempatkan D79 lalu D55, Semantic Search menempatkan D21, D23, D35, D4, dan D34, sedangkan Hybrid RRF menggabungkan peringkat BM25 dan Semantic sehingga menempatkan D34, D21, D67, D68, dan D79 di lima peringkat teratas."
-"Untuk query 'smartphone', seluruh dokumen pada lima peringkat teratas keempat metode berlabel relevan, meskipun urutannya berbeda. Ini menunjukkan bahwa pada query yang spesifik, keempat pendekatan dapat bekerja baik, tetapi susunan peringkatnya tetap berbeda. Perbedaan susunan inilah yang kemudian diukur secara kuantitatif."
+Sebelum digunakan, data melalui beberapa tahap prapemrosesan. Mulai dari membersihkan tag HTML, normalisasi teks, mengubah seluruh huruf menjadi huruf kecil, menghapus stopword bahasa Indonesia, sampai melakukan stemming menggunakan library Sastrawi.
 
-**Catatan:** angka dan daftar dokumen di atas sesuai output aktual notebook setelah pelabelan final. Jika notebook dijalankan ulang, angka dapat tampil dengan format tabel yang sama.
+Hasil dari proses ini disimpan dalam kolom `text_preprocessed`, yang kemudian digunakan sebagai dasar untuk membangun indeks pencarian."
 
----
+**Lanjutan narasi:**
 
-## Segmen 4 — Perbandingan Hasil dan Evaluasi (2:45–4:15)
+"Dari hasil pemeriksaan dataset, terdapat 118 dokumen dengan delapan kolom. Kolom-kolom utama yang digunakan juga tidak memiliki nilai kosong.
 
-**Tampilan layar:** Sel 14 notebook (tabel ringkasan evaluasi) dan sel 16 (grafik). Bisa juga buka `Laporan_Tugas_3.pdf` bagian Hasil dan Pembahasan.
+Untuk indeks leksikal, kami memperoleh 4.912 term unik dengan total 41.436 token dan rata-rata panjang dokumen sekitar 351 token.
 
-**Narasi:**
-"Evaluasi dilakukan pada sepuluh query uji dengan ground truth hasil pelabelan manual. Total qrels final adalah 176 pasangan query-dokumen, terdiri atas 127 pasangan dari pool awal dan 49 kandidat baru dari Semantic Search dan Hybrid RRF. Dari 49 kandidat baru, 23 dinilai relevan dan 26 tidak relevan. Seluruh kandidat sudah berlabel sehingga rata-rata dokumen belum terlabel atau `avg_unjudged` bernilai nol untuk semua metode."
-"Pada K=5, Hybrid RRF memperoleh Precision tertinggi 0,82, F1 tertinggi 0,5280, MAP tertinggi 0,8500, dan MRR 1,0000. TF-IDF Cosine memiliki Recall@5 tertinggi 0,4115. Pada K=10, BM25 memperoleh Recall tertinggi 0,7126 dan F1 tertinggi 0,6729. Hybrid RRF memiliki MAP@10 tertinggi 0,8082 dan MRR 1,0000, sedangkan TF-IDF Cosine dan BM25 sama-sama memperoleh Precision@10 tertinggi 0,74. Semantic Search memiliki Precision@10 0,68 dan MAP@10 0,7272."
-"Grafik batang memperlihatkan bahwa tidak ada satu metode yang unggul pada semua metrik. Hybrid RRF kuat pada daftar hasil pendek K=5, BM25 unggul pada recall K=10, TF-IDF memiliki MRR sempurna, sedangkan Semantic Search unggul pada beberapa query tertentu seperti keamanan siber dan jaringan komputer. Perbandingan per query juga menunjukkan kelemahan BM25 pada query 'jaringan komputer' dengan Precision@5 nol, sementara TF-IDF mencapai Precision@10 0,80 pada query tersebut."
+Selain itu, kami juga membuat embedding berdimensi 384 menggunakan model `paraphrase-multilingual-MiniLM-L12-v2` untuk kebutuhan Semantic Search.
 
-**Tampilan tambahan (opsional):** tunjukkan grafik per query Precision@10 di halaman laporan.
+Selanjutnya, kita masuk ke metode pencariannya."
 
 ---
 
-## Segmen 5 — Demonstrasi Prototipe Streamlit (4:15–5:35)
+## Segmen 3 — Demonstrasi Metode Pencarian (1:20–2:55)
 
-**Tampilan layar:** Jalankan `streamlit run src/app.py`, buka browser pada alamat lokal yang muncul.
+**Pembicara:** Mahasiswa A, dilanjutkan Mahasiswa B.  
+**Tampilan:** Notebook dan tabel hasil pencarian Top-5.
 
-**Narasi:**
-"Selanjutnya kita jalankan prototipe Streamlit dengan perintah `streamlit run src/app.py`. Halaman utama menampilkan judul, jumlah dokumen, model embedding, dan konstanta RRF. Di sidebar tersedia pilihan metode: Semantic Search, Hybrid Search RRF, BM25 Okapi, TF-IDF Cosine Similarity, dan Bandingkan Metode."
-"Kita coba query 'kecerdasan buatan' dengan metode TF-IDF Cosine. Hasil menampilkan peringkat, judul, `doc_id`, skor cosine, cuplikan artikel dengan sorotan term query, dan tautan ke artikel asli. Sekarang kita ganti ke BM25 Okapi untuk query yang sama; perhatikan skor dan urutan yang ditampilkan berbeda."
-"Kemudian kita pilih Hybrid Search RRF dan jalankan query 'perkembangan internet'. Skor yang ditampilkan adalah skor fusi RRF. Terakhir, kita pilih mode Bandingkan Metode, misalnya TF-IDF Cosine sebagai Metode A dan Semantic Search sebagai Metode B, lalu jalankan query 'smartphone'. Dua kolom hasil akan ditampilkan berdampingan sehingga perbedaan peringkat dapat diamati secara langsung."
+### 3A. TF-IDF dan BM25 (1:20–2:10)
 
-**Tampilan yang perlu diperlihatkan:**
-1. Sidebar dan pilihan metode.
-2. Minimal satu hasil untuk TF-IDF atau BM25.
-3. Minimal satu hasil Semantic Search atau Hybrid RRF.
-4. Mode Bandingkan Metode dengan dua kolom.
+**Narasi Mahasiswa A:**
+
+"Pertama, kita coba dua metode pencarian berbasis kata, yaitu TF-IDF dan BM25.
+
+Sebagai contoh, kami menggunakan query 'kecerdasan buatan'.
+
+Pada metode TF-IDF Cosine Similarity, sistem akan mengubah query dan dokumen menjadi representasi vektor berdasarkan bobot setiap kata. Setelah itu, sistem menghitung tingkat kemiripannya menggunakan cosine similarity.
+
+Dari hasil pencarian, dokumen D79 berada di peringkat pertama.
+
+Selanjutnya, kita coba menggunakan BM25.
+
+Berbeda dengan TF-IDF, BM25 juga mempertimbangkan frekuensi kemunculan kata, panjang dokumen, dan saturasi frekuensi kata.
+
+Dengan query yang sama, BM25 juga menempatkan D79 di peringkat pertama, tetapi urutan dokumen berikutnya berbeda.
+
+Jadi, meskipun keduanya sama-sama menggunakan pendekatan leksikal, cara masing-masing metode memberikan skor dan mengurutkan dokumen tidak sepenuhnya sama."
+
+### 3B. Semantic Search dan Hybrid RRF (2:10–2:55)
+
+**Narasi Mahasiswa A:**
+
+"Selain dua metode tadi, kami juga menguji Semantic Search dan Hybrid RRF.
+
+Pada Semantic Search, sistem tidak hanya mencari kesamaan kata secara langsung, tetapi juga memperhitungkan kemiripan makna antara query dan isi dokumen.
+
+Untuk query 'kecerdasan buatan', Semantic Search menghasilkan urutan dokumen D21, D23, D35, D4, dan D34.
+
+Sementara itu, Hybrid RRF menggabungkan hasil peringkat dari BM25 dan Semantic Search. Hasilnya adalah D34, D21, D67, D68, dan D79."
+
+**Narasi Mahasiswa B:**
+
+"Kalau kita menggunakan query lain, yaitu 'smartphone', hasilnya juga cukup menarik.
+
+Pada lima hasil teratas, keempat metode sama-sama menampilkan dokumen yang dinilai relevan, meskipun urutan peringkatnya berbeda.
+
+Dari sini kita bisa melihat bahwa setiap metode memiliki cara tersendiri dalam menemukan dan mengurutkan dokumen.
+
+Perbedaan tersebut kemudian kami ukur lebih lanjut melalui proses evaluasi."
 
 ---
 
-## Segmen 6 — Kesimpulan dan Penutup (5:35–6:30)
+## Segmen 4 — Hasil dan Evaluasi (2:55–4:25)
 
-**Tampilan layar:** Kembali ke notebook bagian ringkasan/laporan atau halaman ringkasan.
+**Pembicara:** Mahasiswa B  
+**Tampilan:** Tabel evaluasi dan grafik pada notebook atau laporan.
 
-**Narasi:**
-"Kesimpulan dari demonstrasi ini: pipeline Tugas 3 telah berhasil membangun prapemrosesan, indeks terbalik, matriks TF-IDF, embedding semantic, empat metode retrieval, evaluasi, dan prototipe Streamlit. Berdasarkan evaluasi final pada sepuluh query, Hybrid RRF unggul pada Precision@5, F1@5, MAP@5, dan MAP@10, sedangkan BM25 unggul pada Recall@10 dan F1@10. TF-IDF Cosine memiliki MRR sempurna dan Precision@10 yang kompetitif, sementara Semantic Search kompetitif pada beberapa query spesifik."
-"Keterbatasan penelitian ini antara lain jumlah dokumen yang terbatas, yaitu 118 artikel, jumlah query yang terbatas, ground truth berbasis pooled candidate, dan penilaian relevansi manual yang dapat dipengaruhi subjektivitas. Pengembangan selanjutnya dapat memperluas koleksi dan query, mencoba model embedding lain, serta melakukan penyetelan parameter BM25 dan strategi reranking. Terima kasih telah menyaksikan demonstrasi Tugas 3 ini."
+**Narasi Mahasiswa B:**
+
+"Selanjutnya, saya akan menjelaskan hasil evaluasi dari keempat metode yang sudah kami uji.
+
+Evaluasi dilakukan menggunakan sepuluh query pengujian dengan ground truth yang diperoleh melalui proses pelabelan relevansi secara manual.
+
+Secara keseluruhan, terdapat 176 pasangan query dan dokumen dalam qrels final. Jumlah tersebut terdiri dari 127 pasangan dari pool awal dan 49 kandidat tambahan yang diperoleh dari Semantic Search dan Hybrid RRF.
+
+Dari 49 kandidat tambahan tersebut, 23 dinilai relevan dan 26 lainnya tidak relevan. Seluruh kandidat sudah melalui proses penilaian, sehingga tidak ada dokumen yang belum memiliki label relevansi."
+
+**Lanjutan narasi:**
+
+"Kalau kita lihat hasil pada K sama dengan 5, Hybrid RRF mendapatkan Precision tertinggi sebesar 0,82 dan F1 sebesar 0,5280.
+
+Hybrid RRF juga memperoleh MAP tertinggi sebesar 0,8500 dan MRR sebesar 1,0000.
+
+Sementara itu, TF-IDF Cosine memiliki Recall@5 tertinggi, yaitu 0,4115.
+
+Pada K sama dengan 10, hasilnya sedikit berbeda. BM25 memperoleh Recall tertinggi sebesar 0,7126 dan F1 tertinggi sebesar 0,6729.
+
+Untuk MAP@10, Hybrid RRF masih menjadi yang tertinggi dengan nilai 0,8082. Sementara Precision@10 tertinggi diperoleh TF-IDF Cosine dan BM25, yang sama-sama mendapatkan nilai 0,74."
+
+**Lanjutan narasi:**
+
+"Dari hasil tersebut, kita bisa melihat bahwa tidak ada satu metode yang selalu unggul pada semua metrik.
+
+Hybrid RRF menunjukkan performa yang baik ketika jumlah hasil yang ditampilkan lebih sedikit, sedangkan BM25 unggul pada Recall dan F1 untuk K sama dengan 10.
+
+TF-IDF juga menunjukkan hasil yang kompetitif, sementara Semantic Search memiliki performa yang baik pada beberapa query tertentu, seperti keamanan siber dan jaringan komputer.
+
+Jadi, pemilihan metode terbaik juga perlu disesuaikan dengan kebutuhan pencariannya."
 
 ---
 
-## Ringkasan Durasi
+## Segmen 5 — Demonstrasi Dashboard Streamlit (4:25–6:05)
 
-| Segmen | Perkiraan durasi |
-|---|---|
-| 1. Pengenalan proyek | 35 detik |
-| 2. Penjelasan dataset | 40 detik |
-| 3. Demonstrasi empat metode | 1 menit 30 detik |
-| 4. Perbandingan hasil dan evaluasi | 1 menit 30 detik |
-| 5. Demonstrasi prototipe Streamlit | 1 menit 20 detik |
-| 6. Kesimpulan dan penutup | 55 detik |
-| **Total** | **±6 menit 30 detik** |
+**Pembicara:** Mahasiswa B dan Mahasiswa A.  
+**Tampilan:** Jalankan dashboard Streamlit di browser.
 
-## Checklist Sebelum Upload
+### 5A. Halaman Utama dan Pencarian Leksikal (4:25–5:05)
 
-- [ ] Video berdurasi 5–7 menit.
-- [ ] Menampilkan notebook dan prototipe Streamlit.
-- [ ] Menyebut dataset 118 dokumen dan empat metode.
-- [ ] Menampilkan hasil evaluasi terbaru (Hybrid RRF P@5 0,82; MAP@10 0,8082; BM25 Recall@10 0,7126).
-- [ ] Tidak ada angka Tugas 2 yang disebut sebagai hasil Tugas 3.
-- [ ] Suara jelas dan layar mudah dibaca.
+**Narasi Mahasiswa B:**
+
+"Setelah melihat proses dan hasil evaluasinya, sekarang kita coba langsung prototipe aplikasi yang sudah kami buat menggunakan Streamlit.
+
+Untuk menjalankannya, kita menggunakan perintah `streamlit run src/app.py`.
+
+Pada halaman utama, terdapat dua bagian utama, yaitu Pencarian dan Evaluasi. Di bagian sidebar juga tersedia informasi mengenai model embedding, konstanta RRF, dan sumber artefak yang digunakan.
+
+Di halaman Pencarian, pengguna bisa memilih beberapa metode, yaitu TF-IDF Cosine Similarity, BM25 Okapi, Semantic Search, Hybrid Search RRF, atau membandingkan dua metode sekaligus.
+
+Sekarang kita coba salah satu metode pencariannya."
+
+**Narasi Mahasiswa A:**
+
+"Di sini saya akan mencoba TF-IDF Cosine Similarity dengan memasukkan query 'kecerdasan buatan'.
+
+Setelah menekan tombol Cari Dokumen, sistem akan menampilkan hasil pencarian berdasarkan peringkatnya.
+
+Informasi yang ditampilkan meliputi judul artikel, ID dokumen, skor kemiripan, cuplikan isi artikel, dan tautan menuju artikel aslinya.
+
+Kita juga bisa melihat kata-kata yang sesuai dengan query melalui sorotan pada cuplikan artikel.
+
+Sekarang saya ganti metodenya menjadi BM25 dengan query yang sama. Terlihat bahwa skor dan urutan hasil pencariannya berbeda.
+
+Kalau hasilnya ingin disimpan, kita juga bisa mengunduhnya dalam format CSV."
+
+### 5B. Semantic Search, Hybrid RRF, dan Perbandingan (5:05–6:05)
+
+**Narasi Mahasiswa B:**
+
+"Selanjutnya, kita coba Semantic Search dan Hybrid Search RRF.
+
+Saya pilih Hybrid Search RRF, kemudian memasukkan query 'perkembangan internet'.
+
+Hasil yang ditampilkan merupakan hasil penggabungan peringkat dari BM25 dan Semantic Search menggunakan metode RRF.
+
+Selain memilih satu metode, kita juga menyediakan fitur Bandingkan Metode.
+
+Sebagai contoh, kita pilih TF-IDF Cosine sebagai Metode A dan Semantic Search sebagai Metode B, lalu memasukkan query 'smartphone'.
+
+Setelah dijalankan, kedua metode akan menampilkan hasil pencarian secara berdampingan. Dengan begitu, pengguna bisa lebih mudah melihat perbedaan urutan dan hasil dokumen dari masing-masing metode."
+
+**Lanjutan narasi:**
+
+"Terakhir, kita masuk ke halaman Evaluasi.
+
+Di halaman ini, pengguna dapat melihat ringkasan metrik, grafik perbandingan performa, tabel hasil evaluasi, kinerja setiap query, dan contoh hasil pencarian.
+
+Nilai evaluasi yang ditampilkan di dashboard diambil dari artefak evaluasi yang sudah tersimpan, sehingga antarmuka tidak menghitung ulang hasil evaluasi."
+
+---
+
+## Segmen 6 — Kesimpulan dan Penutup (6:05–6:40)
+
+**Pembicara:** Mahasiswa A, kemudian Mahasiswa B.  
+**Tampilan:** Kembali ke halaman ringkasan atau notebook.
+
+**Narasi Mahasiswa A:**
+
+"Jadi, dari seluruh proses yang sudah kami lakukan, kami berhasil membangun sistem temu kembali informasi yang terdiri dari tahap prapemrosesan, pembangunan indeks, empat metode pencarian, evaluasi, sampai implementasi dalam bentuk dashboard Streamlit.
+
+Berdasarkan hasil pengujian, Hybrid RRF unggul pada Precision@5, F1@5, MAP@5, dan MAP@10. Sementara itu, BM25 unggul pada Recall@10 dan F1@10.
+
+TF-IDF Cosine juga menunjukkan hasil yang kompetitif, sedangkan Semantic Search membantu menemukan dokumen berdasarkan kemiripan makna."
+
+**Narasi Mahasiswa B:**
+
+"Namun, proyek ini masih memiliki beberapa keterbatasan, seperti jumlah dokumen yang relatif terbatas, yaitu 118 artikel, jumlah query pengujian yang masih terbatas, serta ground truth yang dibangun berdasarkan pooled candidate dan penilaian relevansi manual.
+
+Untuk pengembangan selanjutnya, koleksi dokumen dan jumlah query bisa diperluas. Selain itu, kita juga dapat mencoba model embedding lain serta melakukan penyetelan parameter BM25 dan strategi reranking.
+
+Demikian demonstrasi proyek Tugas 3 dari kelompok kami. Terima kasih sudah menyaksikan. Sampai jumpa."
+
+---
+
+## Checklist Sebelum Rekaman
+
+- [ ] Durasi video berada di antara 5–7 menit.
+- [ ] Kedua mahasiswa mendapatkan bagian narasi.
+- [ ] Struktur folder proyek ditampilkan.
+- [ ] Dataset 118 artikel dijelaskan.
+- [ ] Tahapan prapemrosesan dijelaskan.
+- [ ] Keempat metode pencarian didemonstrasikan.
+- [ ] Hasil evaluasi ditampilkan.
+- [ ] Dashboard Streamlit dijalankan.
+- [ ] Fitur Bandingkan Metode diperlihatkan.
+- [ ] Hasil pencarian dapat ditampilkan dengan jelas.
+- [ ] Tidak ada angka evaluasi yang berbeda dari hasil final notebook.
+- [ ] Suara kedua pembicara terdengar jelas.
+- [ ] Tampilan layar dapat dibaca dengan nyaman.

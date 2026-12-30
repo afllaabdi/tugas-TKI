@@ -1,6 +1,5 @@
 # Tugas 3 — Modern Information Retrieval
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<GITHUB_USER>/<REPO_NAME>/blob/main/Tugas_3_Modern_IR_Portable.ipynb)
 [![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-modern--ir--berita--teknologi--id-yellow)](https://huggingface.co/datasets/Nizar-186/modern-ir-berita-teknologi-id)
 [![Streamlit App](https://img.shields.io/badge/Streamlit-Deploy%20Ready-FF4B4B?logo=streamlit&logoColor=white)](https://share.streamlit.io/)
 
@@ -94,6 +93,18 @@ python scripts/upload_to_hf.py
 ├── Tugas_3_Modern_IR_Portable.ipynb # Notebook portabel (Colab/Kaggle/Lokal, Run All)
 └── requirements.txt               # Dependensi Linux/Cloud-compatible
 ```
+
+
+
+## Dashboard Streamlit
+
+Dashboard menyediakan tiga area utama:
+
+1. **Pencarian** — memilih salah satu dari empat metode, mengatur Top-K (5/10/20), menampilkan cuplikan dengan penyorotan kata query, membandingkan dua metode secara berdampingan, mengunduh hasil ke CSV, dan melihat riwayat pencarian selama sesi aktif.
+2. **Dashboard Evaluasi** — menampilkan ringkasan metrik Precision@K, Recall@K, F1@K, MRR, dan MAP; grafik perbandingan metode; rincian performa per query; serta contoh hasil retrieval dan status relevansinya. Data dibaca dari CSV evaluasi, bukan dihitung ulang oleh tampilan dashboard.
+3. **Dataset** — menampilkan jumlah dokumen, ketersediaan URL dan tanggal crawling, distribusi tanggal crawling, serta tabel dokumen dengan filter judul.
+
+Dashboard akan mencoba mengunduh artefak evaluasi opsional dari Hugging Face bersama dataset dan indeks. Jika file evaluasi tidak tersedia, fitur pencarian tetap dapat digunakan dan tab evaluasi menampilkan pemberitahuan.
 
 ## Parameter
 
