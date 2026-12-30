@@ -1,0 +1,21 @@
+query,method,total_relevant,retrieved_at_k,relevant_retrieved,precision@10,recall@10,f1@10
+Telkomsel 5G,Cosine Similarity,11,10,10,1.0,0.9090909090909091,0.9523809523809523
+Telkomsel 5G,BM25,11,10,10,1.0,0.9090909090909091,0.9523809523809523
+data center,Cosine Similarity,3,10,3,0.3,1.0,0.4615384615384615
+data center,BM25,3,10,3,0.3,1.0,0.4615384615384615
+jaringan komputer,Cosine Similarity,9,10,8,0.8,0.8888888888888888,0.8421052631578948
+jaringan komputer,BM25,9,10,5,0.5,0.5555555555555556,0.5263157894736842
+keamanan siber,Cosine Similarity,9,10,8,0.8,0.8888888888888888,0.8421052631578948
+keamanan siber,BM25,9,10,8,0.8,0.8888888888888888,0.8421052631578948
+kebocoran data,Cosine Similarity,6,10,5,0.5,0.8333333333333334,0.625
+kebocoran data,BM25,6,10,6,0.6,1.0,0.7499999999999999
+kecerdasan buatan,Cosine Similarity,10,10,9,0.9,0.9,0.9
+kecerdasan buatan,BM25,10,10,10,1.0,1.0,1.0
+media sosial,Cosine Similarity,3,10,2,0.2,0.6666666666666666,0.30769230769230765
+media sosial,BM25,3,10,3,0.3,1.0,0.4615384615384615
+perkembangan internet,Cosine Similarity,14,10,9,0.9,0.6428571428571429,0.75
+perkembangan internet,BM25,14,10,9,0.9,0.6428571428571429,0.75
+smartphone,Cosine Similarity,11,10,10,1.0,0.9090909090909091,0.9523809523809523
+smartphone,BM25,11,10,10,1.0,0.9090909090909091,0.9523809523809523
+teknologi informasi,Cosine Similarity,15,10,10,1.0,0.6666666666666666,0.8
+teknologi informasi,BM25,15,10,10,1.0,0.6666666666666666,0.8

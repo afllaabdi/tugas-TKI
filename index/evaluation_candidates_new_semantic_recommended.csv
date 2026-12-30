@@ -1,0 +1,50 @@
+﻿query,doc_id,title,semantic_rank,hybrid_rank,source,recommended_relevant,recommendation_note
+teknologi informasi,D27,Lonjakan Pemakaian AI Bikin Perusahaan Was-was: Krisis Storage,8,,Semantic Search,1,Relevan: membahas pemanfaatan AI dan infrastruktur TI/storage di perusahaan.
+teknologi informasi,D35,Apa Itu AI PC & Copilot+ PC? Panduan Lengkap Laptop Cerdas untuk Kreator,7,,Semantic Search,1,Relevan: membahas teknologi komputasi AI PC/Copilot+ PC dan perangkat laptop.
+teknologi informasi,D58,Penipuan Digital Bermodus Aplikasi Palsu Incar Layanan Perbankan,5,8.0,Semantic Search; Hybrid RRF,1,Relevan: membahas teknologi fraud intelligence dan keamanan transaksi digital.
+teknologi informasi,D68,Risiko Baru Agentic AI: Kebocoran Data Chatbot,9,,Semantic Search,1,"Relevan: membahas AI agentik, keamanan siber, dan kebocoran data chatbot."
+teknologi informasi,D73,"Paket Data Masih Jadi Inti, XLSmart: Kuota 100 Ribu Lama-lama Nggak Cukup",4,6.0,Semantic Search; Hybrid RRF,1,Relevan: query luas; membahas layanan data/5G dan pemanfaatan teknologi AI.
+perkembangan internet,D10,"5,15 Juta Konten Negatif Diberantas, Masyarakat Bisa Ikut Lapor",8,,Semantic Search,0,"Tidak relevan: fokus pada penanganan konten negatif/judi online, bukan akses, layanan, harga, kecepatan, atau infrastruktur internet."
+perkembangan internet,D56,"Situs 9 Institusi di 8 Provinsi Disusupi Judi Online, Kok Bisa?",4,7.0,Semantic Search; Hybrid RRF,0,"Tidak relevan: insiden situs institusi disusupi promosi judi online, bukan perkembangan konektivitas internet."
+perkembangan internet,D59,"Penipuan AI & Deepfake Makin Marak, Fitur Anti Scam Siber Jadi Penting",6,,Semantic Search,0,"Tidak relevan: fokus pada penipuan AI/deepfake dan anti-scam, bukan akses atau layanan internet."
+perkembangan internet,D66,Judi Online dan AI Jadi Ancaman Baru Kebocoran Data dari Dalam,5,9.0,Semantic Search; Hybrid RRF,0,"Tidak relevan: fokus pada insider threat dan kebocoran data, bukan perkembangan konektivitas internet."
+kecerdasan buatan,D23,"Wamenkomdigi Ingatkan Bahaya Anak Ketergantungan AI, Ini Risikonya",2,6.0,Semantic Search; Hybrid RRF,1,"Relevan: AI menjadi topik substansial, membahas dampak ketergantungan anak pada AI."
+kecerdasan buatan,D27,Lonjakan Pemakaian AI Bikin Perusahaan Was-was: Krisis Storage,7,,Semantic Search,1,"Relevan: AI menjadi topik substansial, membahas lonjakan data AI dan infrastruktur storage."
+kecerdasan buatan,D35,Apa Itu AI PC & Copilot+ PC? Panduan Lengkap Laptop Cerdas untuk Kreator,3,9.0,Semantic Search; Hybrid RRF,1,"Relevan: AI menjadi topik substansial, membahas AI PC, NPU, dan Copilot+ PC."
+kecerdasan buatan,D4,Hasil Coding Sering Meleset? Coba Cara Cepat dengan Ini,4,10.0,Semantic Search; Hybrid RRF,1,"Relevan: AI menjadi topik substansial, membahas pemanfaatan AI untuk pengembangan software/coding."
+kecerdasan buatan,D66,Judi Online dan AI Jadi Ancaman Baru Kebocoran Data dari Dalam,8,,Semantic Search,1,Relevan: AI menjadi bagian substansial pembahasan ancaman insider dan kebocoran data.
+kecerdasan buatan,D73,"Paket Data Masih Jadi Inti, XLSmart: Kuota 100 Ribu Lama-lama Nggak Cukup",10,,Semantic Search,0,Tidak relevan: fokus pada strategi bisnis paket data XLSmart; AI hanya disebut sepintas sebagai fitur/manfaat tambahan.
+data center,D30,Begini Cara Telkomsel 5G Bisa Mendukung Smart Factory,10,,Semantic Search,0,"Tidak relevan: membahas 5G Private Network untuk smart factory, bukan pusat data."
+data center,D73,"Paket Data Masih Jadi Inti, XLSmart: Kuota 100 Ribu Lama-lama Nggak Cukup",4,8.0,Semantic Search; Hybrid RRF,0,"Tidak relevan: membahas paket data dan konektivitas XLSmart, bukan pusat data."
+data center,D88,"Dukung Produktivitas Agen Pos, Telkomsel Hadirkan Paket Sat Set Pos",9,,Semantic Search,0,"Tidak relevan: membahas paket komunikasi untuk Agen Pos, bukan pusat data."
+jaringan komputer,D105,10 Cara Menghemat Kuota Internet di HP agar Tak Cepat Habis,7,,Semantic Search,0,"Tidak relevan: tips menghemat kuota internet di HP, topik perangkat/penggunaan umum bukan infrastruktur jaringan."
+jaringan komputer,D17,"Kuota Internet Tak Hangus Belum Maksimal, Komdigi Bakal Terus Tagih Operator",8,,Semantic Search,1,Relevan: membahas kebijakan layanan internet/kuota tak hangus dan operator telekomunikasi.
+jaringan komputer,D35,Apa Itu AI PC & Copilot+ PC? Panduan Lengkap Laptop Cerdas untuk Kreator,1,2.0,Semantic Search; Hybrid RRF,0,"Tidak relevan: ulasan laptop AI PC, bukan jaringan komputer/telekomunikasi."
+jaringan komputer,D59,"Penipuan AI & Deepfake Makin Marak, Fitur Anti Scam Siber Jadi Penting",9,,Semantic Search,0,"Tidak relevan: fokus pada penipuan AI/deepfake dan anti-scam, bukan infrastruktur jaringan."
+jaringan komputer,D64,BSSN Pastikan Dugaan Kebocoran Data di Internet Bukan Insiden Baru,6,,Semantic Search,0,"Tidak relevan: fokus pada dugaan kebocoran data pribadi, bukan jaringan komputer."
+jaringan komputer,D73,"Paket Data Masih Jadi Inti, XLSmart: Kuota 100 Ribu Lama-lama Nggak Cukup",2,4.0,Semantic Search; Hybrid RRF,1,Relevan: membahas layanan konektivitas/5G dan paket data XLSmart.
+jaringan komputer,D83,"AI dan Data Center Makin Haus Bandwidth, JLM Perkuat Kabel Laut RI-Singapura",5,9.0,Semantic Search; Hybrid RRF,1,Relevan: membahas backbone kabel laut dan kapasitas jaringan untuk data center/AI.
+keamanan siber,D19,Google Kerahkan Gemini untuk Deteksi SMS Penipuan di Android,9,,Semantic Search,1,Relevan: membahas fitur keamanan Android untuk mendeteksi SMS penipuan.
+keamanan siber,D57,"Spyware DarkSword Kembali Intai Pengguna iPhone, Serangannya Makin Ganas",7,,Semantic Search,1,Relevan: membahas spyware DarkSword yang menyerang perangkat iPhone.
+keamanan siber,D66,Judi Online dan AI Jadi Ancaman Baru Kebocoran Data dari Dalam,4,7.0,Semantic Search; Hybrid RRF,1,Relevan: membahas ancaman keamanan data dari dalam organisasi (insider threat).
+keamanan siber,D9,"Awas! Israel Sebar Spyware Lewat Iklan, Tanpa Diklik Langsung Kena",6,,Semantic Search,1,Relevan: membahas penyebaran spyware zero-click melalui iklan.
+smartphone,D14,"Review Galaxy Z Fold 8 Ultra: Layar Besar, Baterai Jumbo, Kamera Kuat di Utama",2,5.0,Semantic Search; Hybrid RRF,1,Relevan: ulasan smartphone lipat Samsung Galaxy Z Fold 8 Ultra.
+smartphone,D15,Review iPhone 17 yang Akhirnya Punya Layar 120Hz,7,,Semantic Search,1,Relevan: ulasan smartphone iPhone 17.
+smartphone,D32,Samsung Galaxy Z Flip 7: Puncak Inovasi Ponsel Layar Lipat,3,7.0,Semantic Search; Hybrid RRF,1,Relevan: ulasan smartphone lipat Samsung Galaxy Z Flip 7.
+smartphone,D33,"Samsung Galaxy Z Fold 7: Makin Tipis, Makin Matang, Makin Sulit Disaingi",5,9.0,Semantic Search; Hybrid RRF,1,Relevan: ulasan smartphone lipat Samsung Galaxy Z Fold 7.
+smartphone,D48,"Harga Galaxy Tab S12 Series Mulai Rp 21 Juta, Ini Keuntungan Pembelian",6,,Semantic Search,0,"Tidak relevan: membahas tablet Galaxy Tab S12 Series, bukan ponsel pintar."
+smartphone,D60,"Banyak Orang M-Banking & Belanja Pakai HP Tanpa Antivirus, Kok Berani?",10,,Semantic Search,1,Relevan: membahas penggunaan dan keamanan smartphone untuk m-banking/belanja online.
+kebocoran data,D10,"5,15 Juta Konten Negatif Diberantas, Masyarakat Bisa Ikut Lapor",8,,Semantic Search,0,"Tidak relevan: membahas penanganan konten negatif/judi online, tidak ada insiden kebocoran data."
+kebocoran data,D22,"Warganet Diajak Pasang Foto Profil Berkabut untuk Suarakan Karhutla, Begini Caranya",1,3.0,Semantic Search; Hybrid RRF,0,"Tidak relevan: membahas kampanye foto profil berkabut untuk karhutla, bukan kebocoran data."
+kebocoran data,D40,"Harga iPhone 18 Pro Naik, Bos Erajaya Ungkap Penyebabnya",5,7.0,Semantic Search; Hybrid RRF,0,"Tidak relevan: membahas kenaikan harga iPhone 18 Pro, bukan kebocoran data."
+kebocoran data,D56,"Situs 9 Institusi di 8 Provinsi Disusupi Judi Online, Kok Bisa?",7,,Semantic Search,0,Tidak relevan: situs institusi disusupi promosi judi online; serangan siber tanpa konteks pengungkapan data.
+kebocoran data,D58,Penipuan Digital Bermodus Aplikasi Palsu Incar Layanan Perbankan,10,,Semantic Search,0,"Tidak relevan: membahas penipuan aplikasi palsu/pengambilalihan akun bank, bukan insiden kebocoran data."
+kebocoran data,D74,"Tahun Ini Jaringan 5G XLSmart Hadir di 26 Kota Jawa Tengah, Ini Daftarnya",6,10.0,Semantic Search; Hybrid RRF,0,"Tidak relevan: membahas perluasan jaringan 5G XLSmart, bukan kebocoran data."
+kebocoran data,D83,"AI dan Data Center Makin Haus Bandwidth, JLM Perkuat Kabel Laut RI-Singapura",9,,Semantic Search,0,"Tidak relevan: membahas kabel laut/bandwidth data center, bukan kebocoran data."
+media sosial,D50,"Cara Download Video Facebook Tanpa Aplikasi, Mudah dan Gratis",2,5.0,Semantic Search; Hybrid RRF,1,Relevan: membahas platform media sosial Facebook dan cara mengunduh konten videonya.
+media sosial,D58,Penipuan Digital Bermodus Aplikasi Palsu Incar Layanan Perbankan,8,,Semantic Search,0,"Tidak relevan: membahas penipuan aplikasi palsu di layanan perbankan, bukan media sosial."
+media sosial,D59,"Penipuan AI & Deepfake Makin Marak, Fitur Anti Scam Siber Jadi Penting",3,7.0,Semantic Search; Hybrid RRF,0,"Tidak relevan: membahas penipuan AI/deepfake dan anti-scam, bukan aktivitas/konten media sosial."
+media sosial,D60,"Banyak Orang M-Banking & Belanja Pakai HP Tanpa Antivirus, Kok Berani?",4,8.0,Semantic Search; Hybrid RRF,0,"Tidak relevan: membahas keamanan smartphone untuk m-banking/belanja online, bukan media sosial."
+media sosial,D62,"Data Bocor Lama Kembali Viral, Pakar Ingatkan Risiko Disalahgunakan",5,,Semantic Search,0,"Tidak relevan: membahas data bocor yang kembali viral di ruang digital, bukan platform/aktivitas media sosial."
+media sosial,D66,Judi Online dan AI Jadi Ancaman Baru Kebocoran Data dari Dalam,7,,Semantic Search,0,"Tidak relevan: membahas insider threat dan kebocoran data terkait judi online, bukan media sosial."
+media sosial,D9,"Awas! Israel Sebar Spyware Lewat Iklan, Tanpa Diklik Langsung Kena",9,,Semantic Search,0,"Tidak relevan: membahas penyebaran spyware lewat iklan, bukan media sosial."
