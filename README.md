@@ -65,7 +65,6 @@ Hasil evaluasi ditulis ke `index/t3_evaluation_summary.csv`, `index/t3_evaluatio
 - `Laporan_Tugas_3.pdf` (dan salinan `Laporan.pdf`): laporan final Tugas 3 berdasarkan hasil evaluasi aktual.
 - `Laporan_Tugas_3.docx`: berkas sumber laporan yang dapat disunting.
 - `NASKAH_VIDEO_DEMO.md`: naskah demonstrasi video berdurasi sekitar 6 menit 30 detik.
-- `FINAL_AUDIT.md`: ringkasan audit kesiapan proyek.
 
 ## Catatan Arsip
 
