@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.data_loader import ensure_data_and_index, get_hf_dataset_repo
 from src.hybrid_search import search_hybrid_rrf
 from src.retrieval_core import (
     load_documents,
@@ -49,6 +50,15 @@ SCORE_LABELS = {
 }
 
 
+@st.cache_resource(show_spinner="Menyiapkan dataset dan indeks dari Hugging Face Hub...")
+def bootstrap_artifacts() -> str:
+    """Ensure local dataset and index files exist; download from HF if missing."""
+    repo_id = get_hf_dataset_repo()
+    ensure_data_and_index(repo_id=repo_id, include_optional=False)
+    return repo_id
+
+
+@st.cache_data(show_spinner=False)
 def load_semantic_info() -> dict[str, Any]:
     info: dict[str, Any] = {
         "model_name": DEFAULT_MODEL,
@@ -69,6 +79,11 @@ def load_semantic_info() -> dict[str, Any]:
         except (OSError, json.JSONDecodeError):
             pass
     return info
+
+
+@st.cache_data(show_spinner=False)
+def load_documents_cached() -> dict[str, dict[str, str]]:
+    return load_documents()
 
 
 def run_search(method: str, query: str, top_k: int) -> list[dict[str, Any]]:
@@ -158,9 +173,10 @@ st.set_page_config(
 )
 
 try:
-    documents = load_documents()
+    active_hf_repo = bootstrap_artifacts()
+    documents = load_documents_cached()
 except Exception as error:
-    st.error(f"Gagal memuat dataset: {error}")
+    st.error(f"Gagal menyiapkan dataset/indeks: {error}")
     st.stop()
 
 semantic_info = load_semantic_info()
@@ -212,6 +228,10 @@ with st.sidebar:
             f"{semantic_info['sentence_transformers_version']}"
         )
     st.caption(f"Hybrid RRF: k = {RRF_K} (BM25 + Semantic Search)")
+    st.caption(
+        f"Dataset HF: [`{active_hf_repo}`]"
+        f"(https://huggingface.co/datasets/{active_hf_repo})"
+    )
 
 st.title("🔎 Mesin Pencari Berita Teknologi")
 st.write(

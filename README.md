@@ -1,71 +1,108 @@
 # Tugas 3 — Modern Information Retrieval
 
-Proyek pencarian berita teknologi Indonesia (118 dokumen) yang membandingkan TF-IDF Cosine Similarity, BM25 Okapi, Semantic Search berbasis Sentence Transformers, dan Hybrid Search dengan Reciprocal Rank Fusion (RRF).
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<GITHUB_USER>/<REPO_NAME>/blob/main/Tugas_3_Modern_IR_Portable.ipynb)
+[![Dataset on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-modern--ir--berita--teknologi--id-yellow)](https://huggingface.co/datasets/Nizar-186/modern-ir-berita-teknologi-id)
+[![Streamlit App](https://img.shields.io/badge/Streamlit-Deploy%20Ready-FF4B4B?logo=streamlit&logoColor=white)](https://share.streamlit.io/)
 
-## 1. Instalasi
+Proyek pencarian berita teknologi Indonesia (**118 dokumen**, `D1`–`D118`, sumber `inet.detik.com`) yang membandingkan:
+- **TF-IDF Cosine Similarity**
+- **BM25 Okapi** (`K1 = 1.5`, `b = 0.75`)
+- **Semantic Search** (`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensi)
+- **Hybrid Search (BM25 + Semantic RRF)** (`k = 60`)
 
-Disarankan menggunakan Python 3.12 dan virtual environment:
+## 📦 Dataset & Artefak (Hugging Face Datasets)
 
-```powershell
+Seluruh dataset dan artefak indeks dihosting secara publik di Hugging Face Datasets:
+
+👉 **https://huggingface.co/datasets/Nizar-186/modern-ir-berita-teknologi-id**
+
+Aplikasi Streamlit (`src/app.py`) dan notebook portabel (`Tugas_3_Modern_IR_Portable.ipynb`) akan **otomatis mengunduh** file yang belum tersedia secara lokal menggunakan `src/data_loader.py` (dengan override opsional melalui environment variable `HF_DATASET_REPO`).
+
+## 🚀 Cara 1-Klik Menjalankan Notebook Portabel
+
+Klik tombol **Open In Colab** di atas (ganti `<GITHUB_USER>/<REPO_NAME>` dengan repo GitHub Anda), atau buka **`Tugas_3_Modern_IR_Portable.ipynb`** di:
+- **Google Colab**
+- **Kaggle Notebooks**
+- **Jupyter / VS Code** (Windows, Linux, macOS)
+
+Lalu pilih **Run All**. Notebook akan otomatis:
+1. Mendeteksi environment (Colab / Kaggle / Lokal) dan menginstal dependensi (`sentence-transformers`, `huggingface_hub`, `Sastrawi`, `scikit-learn`, `pandas`, `numpy`, `scipy`, `matplotlib`).
+2. Mengunduh dataset & artefak indeks dari Hugging Face Hub jika belum ada secara lokal.
+3. Menjalankan inspeksi 118 dokumen, Semantic Search Top-5, perbandingan 4 metode, evaluasi K=5 & K=10, serta grafik perbandingan metrik.
+
+## ☁️ Deployment ke Streamlit Community Cloud
+
+1. Push repositori ini ke GitHub (branch `main`).
+2. Buka [share.streamlit.io](https://share.streamlit.io/) dan klik **New app**.
+3. Pilih:
+   - **Repository**: `<GITHUB_USER>/<REPO_NAME>`
+   - **Branch**: `main`
+   - **Main file path**: `src/app.py`
+4. (Opsional) Jika ingin mengarahkan ke repo dataset Hugging Face lain, tambahkan `HF_DATASET_REPO = "username/repo-name"` di menu **Secrets / Environment variables**.
+5. Klik **Deploy**.
+
+## 💻 Menjalankan secara Lokal
+
+Disarankan menggunakan Python 3.10–3.12 dan virtual environment:
+
+```bash
 python -m venv .venv
+# Windows PowerShell:
 .venv\Scripts\activate
+# Linux / macOS:
+# source .venv/bin/activate
+
 pip install -r requirements.txt
 ```
 
-Jika Jupyter belum tersedia di environment tersebut, instal juga:
+Menjalankan aplikasi Streamlit:
 
-```powershell
-pip install jupyter
-```
-
-Model embedding default: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`.
-
-## 2. Membangun Embedding (Opsional)
-
-Artefak embedding sudah tersedia di `index/doc_embeddings.npy` dan `index/semantic_meta.json`. Untuk membangun ulang dari awal:
-
-```powershell
-python src/semantic_search.py --build
-```
-
-## 3. Menjalankan Notebook
-
-Jalankan Jupyter dari root folder proyek, lalu buka `Tugas_3_Modern_IR.ipynb`:
-
-```powershell
-jupyter notebook Tugas_3_Modern_IR.ipynb
-```
-
-Atau buka file yang sama melalui VS Code / JupyterLab, lalu pilih **Run All**. Notebook mencakup setup library, inspeksi dataset, Semantic Search Top-5, perbandingan empat metode pada dua query, evaluasi kuantitatif K=5 dan K=10, grafik matplotlib, serta catatan keterbatasan.
-
-## 4. Menjalankan Prototipe Streamlit
-
-```powershell
+```bash
 streamlit run src/app.py
 ```
 
-Prototipe menyediakan pilihan Semantic Search, Hybrid Search RRF, BM25, TF-IDF Cosine, dan mode Bandingkan Metode (Side-by-Side).
+Menjalankan evaluasi:
 
-## 5. Evaluasi
-
-```powershell
+```bash
 python src/run_evaluation.py
 ```
 
-Hasil evaluasi ditulis ke `index/t3_evaluation_summary.csv`, `index/t3_evaluation_per_query.csv`, dan `index/t3_qualitative_comparison.csv`. Seluruh 49 kandidat baru di `index/evaluation_candidates_new_semantic.csv` telah dilabeli manual (23 relevan, 26 tidak relevan), sehingga total qrels menjadi 176 pasangan query-dokumen dan metrik evaluasi bersifat final. Rekomendasi awal dan hasil validasi tersimpan di `index/evaluation_candidates_new_semantic_recommended.csv` dan `index/evaluation_candidates_new_semantic_validated.csv`.
+Mengunggah ulang dataset & artefak ke Hugging Face Datasets (setelah `hf auth login` atau set `HF_TOKEN`):
+
+```bash
+python scripts/upload_to_hf.py
+```
+
+## 📁 Struktur Proyek
+
+```text
+├── .streamlit/
+│   └── config.toml                # Konfigurasi tema Light Mode & server Streamlit
+├── data/                          # Dataset crawling & preprocessed (juga tersedia di HF)
+├── index/                         # Embedding, TF-IDF, inverted index, hasil evaluasi (juga di HF)
+├── scripts/
+│   └── upload_to_hf.py            # Script upload dataset & artefak ke Hugging Face Hub
+├── src/
+│   ├── app.py                     # Aplikasi web Streamlit (auto-download dari HF)
+│   ├── data_loader.py             # Helper pengunduh otomatis dari Hugging Face Hub
+│   ├── preprocessing.py           # Pipeline preprocessing Bahasa Indonesia (Sastrawi)
+│   ├── retrieval_core.py          # Implementasi TF-IDF Cosine, BM25 Okapi, Hybrid RRF
+│   ├── semantic_search.py         # Embedding & pencarian semantik Sentence Transformers
+│   ├── hybrid_search.py           # Wrapper Hybrid Search RRF
+│   └── run_evaluation.py          # Evaluasi K=5 & K=10 (Precision, Recall, F1, MRR, MAP)
+├── Tugas_3_Modern_IR.ipynb        # Notebook asli Tugas 3
+├── Tugas_3_Modern_IR_Portable.ipynb # Notebook portabel (Colab/Kaggle/Lokal, Run All)
+└── requirements.txt               # Dependensi Linux/Cloud-compatible
+```
 
 ## Parameter
 
-- BM25 Okapi: `K1 = 1.5` dan `b = 0.75` (lihat `src/retrieval_core.py`).
-- Hybrid Search RRF: `k = 60` dengan penggabungan ranking BM25 dan Semantic Search.
-- Model embedding: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`.
+- **BM25 Okapi**: `K1 = 1.5`, `b = 0.75`
+- **Hybrid Search RRF**: `k = 60` (BM25 + Semantic Search)
+- **Model embedding**: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384 dimensi)
 
-## Laporan dan Demo
+## Evaluasi & Dokumen Pendukung
 
-- `Laporan_Tugas_3.pdf` (dan salinan `Laporan.pdf`): laporan final Tugas 3 berdasarkan hasil evaluasi aktual.
-- `Laporan_Tugas_3.docx`: berkas sumber laporan yang dapat disunting.
-- `NASKAH_VIDEO_DEMO.md`: naskah demonstrasi video berdurasi sekitar 6 menit 30 detik.
-
-## Catatan Arsip
-
-`src/evaluate_metrics.py` adalah arsip prototipe Streamlit Tugas 2. File tersebut tidak digunakan oleh prototipe Tugas 3 dan dipertahankan hanya untuk keperluan arsip. Laporan Tugas 2 sebelumnya disimpan sebagai `Laporan_Tugas_2.pdf`.
+- Total qrels: **176 pasangan query-dokumen** (127 kandidat klasik + 49 kandidat semantic/hybrid berlabel manual).
+- Ringkasan metrik tersimpan di `index/t3_evaluation_summary.csv`, per query di `index/t3_evaluation_per_query.csv`, dan perbandingan kualitatif di `index/t3_qualitative_comparison.csv`.
+- Laporan: `Laporan_Tugas_3.pdf` / `Laporan_Tugas_3.docx`.
